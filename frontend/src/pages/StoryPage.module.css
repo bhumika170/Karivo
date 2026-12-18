@@ -1,0 +1,222 @@
+.storyContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-warm-ivory);
+}
+
+/* ── Skip Button ── */
+.skipBtn {
+  position: fixed;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: var(--z-skip-btn);
+  background: rgba(250, 247, 240, 0.88);
+  color: var(--color-deep-sage);
+  border: 1.5px solid var(--color-primary-sage);
+  border-radius: var(--badge-radius);
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  font-family: var(--font-body);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+.skipBtn:hover {
+  background: var(--color-pale-sage);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ── Scene dots ── */
+.sceneIndicator {
+  position: fixed;
+  left: var(--space-6);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-skip-btn);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sceneDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(135, 155, 131, 0.3);
+  transition: all var(--transition-base);
+}
+
+.sceneDotActive {
+  background: var(--color-deep-sage);
+  transform: scale(1.4);
+}
+
+/* ── Scroll Hint ── */
+.scrollHint {
+  position: fixed;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-skip-btn);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted-text);
+  font-size: var(--text-sm);
+  animation: fadeUpDown 2s ease-in-out infinite;
+}
+
+.scrollArrow {
+  font-size: 1.5rem;
+}
+
+@keyframes fadeUpDown {
+  0%, 100% { opacity: 0.7; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+}
+
+/* ── Story Canvas ── */
+.storyCanvas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.storySvg {
+  width: 100%;
+  height: 100vh;
+  max-height: 100vh;
+  object-fit: cover;
+}
+
+/* ── Narrative Text ── */
+.narrativeText {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: var(--z-story);
+  max-width: 600px;
+  width: 90%;
+}
+
+.narrativeQuote {
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-xl), 3vw, var(--text-3xl));
+  font-style: italic;
+  color: var(--color-dark-brown);
+  background: rgba(250, 247, 240, 0.82);
+  backdrop-filter: blur(6px);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-md);
+  margin: 0;
+  max-width: 100%;
+  border-left: 3px solid var(--color-primary-sage);
+}
+
+/* Scene 5 headline */
+.narrativeHeadline {
+  bottom: auto;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.headlineText {
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-6xl));
+  color: var(--color-dark-brown);
+  text-align: center;
+  line-height: var(--lh-tight);
+  text-shadow: 0 2px 20px rgba(250,247,240,0.8);
+  margin: 0;
+}
+
+.headlineSubtext {
+  font-size: var(--text-lg);
+  color: var(--color-muted-text);
+  text-align: center;
+  background: rgba(250, 247, 240, 0.8);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--badge-radius);
+  margin: 0;
+  max-width: 100%;
+}
+
+/* ── Homepage Hero (Scene 6 reveal) ── */
+.homepageHero {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-12) var(--padding-x);
+  text-align: center;
+  background: var(--color-warm-ivory);
+  z-index: var(--z-story);
+}
+
+.heroHeadline {
+  font-size: clamp(var(--text-4xl), 6vw, var(--text-7xl));
+  color: var(--color-dark-brown);
+  line-height: var(--lh-tight);
+  margin: 0;
+}
+
+.heroSubtext {
+  font-size: clamp(var(--text-base), 2vw, var(--text-xl));
+  color: var(--color-muted-text);
+  max-width: 55ch;
+  line-height: var(--lh-relaxed);
+  margin: 0;
+}
+
+.heroCtas {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
+.replayBtn {
+  margin-top: var(--space-6);
+  background: none;
+  border: none;
+  color: var(--color-muted-text);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+.replayBtn:hover { color: var(--color-deep-sage); }
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .sceneIndicator { display: none; }
+
+  .narrativeQuote {
+    font-size: var(--text-lg);
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .heroCtas { flex-direction: column; align-items: stretch; }
+  .heroCtas .btn { width: 100%; }
+}
+

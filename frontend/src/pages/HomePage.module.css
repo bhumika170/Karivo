@@ -1,0 +1,315 @@
+.page {
+  min-height: 100vh;
+}
+
+/* ── Hero ── */
+.hero {
+  background: linear-gradient(135deg, var(--color-warm-ivory) 0%, var(--color-pale-sage) 100%);
+  padding-block: var(--space-20);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 50%, rgba(135,155,131,0.1) 0%, transparent 60%);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  align-items: flex-start;
+}
+
+.heroHeadline {
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-6xl));
+  line-height: var(--lh-tight);
+  margin: 0;
+}
+
+.heroAccent {
+  color: var(--color-deep-sage);
+}
+
+.heroText {
+  font-size: clamp(var(--text-base), 2vw, var(--text-xl));
+  line-height: var(--lh-relaxed);
+  max-width: 50ch;
+  margin: 0;
+}
+
+.heroCtas {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.heroVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroSvg {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ── Section Header ── */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+.sectionHeader h2 {
+  font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
+  margin-bottom: var(--space-3);
+}
+
+.sectionHeader p {
+  font-size: var(--text-lg);
+  color: var(--color-muted-text);
+  margin: 0 auto;
+}
+
+.sectionHeaderRow {
+  text-align: left;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* ── How It Works ── */
+.howItWorks {
+  background: var(--color-white);
+}
+
+.stepsGrid {
+  position: relative;
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  position: relative;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.stepCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stepNumber {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-sage);
+  letter-spacing: 0.1em;
+}
+
+.stepIcon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.stepTitle {
+  font-size: var(--text-xl);
+  color: var(--color-dark-brown);
+  margin: 0;
+}
+
+.stepDesc {
+  font-size: var(--text-base);
+  color: var(--color-muted-text);
+  line-height: var(--lh-relaxed);
+  margin: 0;
+  max-width: 100%;
+}
+
+/* ── Donations ── */
+.donationsSection {
+  background: var(--color-cream);
+}
+
+.donationsGrid {
+  /* inherits grid utility */
+}
+
+.donationCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.donationCard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.donationCardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.donationTitle {
+  font-size: var(--text-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-dark-brown);
+  margin: 0;
+  font-family: var(--font-body);
+}
+
+.donationMeta {
+  display: flex;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-muted-text);
+}
+
+.donationDeadline {
+  font-size: var(--text-xs);
+  color: var(--color-muted-text);
+}
+
+.donationLocation {
+  font-size: var(--text-xs);
+  color: var(--color-muted-text);
+}
+
+/* ── Safety ── */
+.safetySection {
+  background: var(--color-warm-ivory);
+}
+
+.safetyCard {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-start;
+  background: #FFF8E1;
+  border: 1px solid #FFE082;
+  border-radius: var(--card-radius);
+  padding: var(--space-6);
+}
+
+.safetyIcon {
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+.safetyCard h4 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+}
+
+.safetyCard p {
+  font-size: var(--text-sm);
+  line-height: var(--lh-relaxed);
+  color: #5D4037;
+  margin: 0;
+  max-width: 100%;
+}
+
+/* ── Footer ── */
+.footer {
+  background: var(--color-dark-brown);
+  color: var(--color-soft-beige);
+  padding-block: var(--space-12);
+}
+
+.footerInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footerLogo {
+  font-size: 2rem;
+}
+
+.footerName {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-pale-sage);
+}
+
+.footerTagline {
+  font-size: var(--text-sm);
+  color: var(--color-muted-text);
+  margin: 0;
+  max-width: 100%;
+}
+
+.footerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footerLinks a {
+  color: var(--color-soft-beige);
+  font-size: var(--text-sm);
+  opacity: 0.8;
+  transition: opacity var(--transition-fast);
+}
+
+.footerLinks a:hover {
+  opacity: 1;
+  color: var(--color-pale-sage);
+}
+
+.footerBottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: var(--space-6);
+}
+
+.footerBottom p {
+  font-size: var(--text-xs);
+  color: var(--color-muted-text);
+  margin: 0;
+  max-width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .heroVisual { order: -1; }
+  .heroSvg { max-width: 300px; }
+  .sectionHeaderRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .footerInner { flex-direction: column; }
+}

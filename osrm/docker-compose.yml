@@ -1,0 +1,20 @@
+# Optional Self-Hosted OSRM Service (Maharashtra / Nashik Extract)
+# Run `docker compose -f osrm/docker-compose.yml up` after preparing map data:
+#   1. Download Maharashtra extract from Geofabrik:
+#      curl -L -o osrm/data/maharashtra-latest.osm.pbf https://download.geofabrik.de/asia/india/maharashtra-latest.osm.pbf
+#   2. Extract & build MLD graph with the custom shortest-distance Lua profile:
+#      docker run -t -v "$PWD/osrm:/data" ghcr.io/project-osrm/osrm-backend osrm-extract -p /data/car-shortest.lua /data/data/maharashtra-latest.osm.pbf
+#      docker run -t -v "$PWD/osrm:/data" ghcr.io/project-osrm/osrm-backend osrm-partition /data/data/maharashtra-latest.osrm
+#      docker run -t -v "$PWD/osrm:/data" ghcr.io/project-osrm/osrm-backend osrm-customize /data/data/maharashtra-latest.osrm
+#   3. Set OSRM_BASE_URL=http://127.0.0.1:5000 in backend/.env and start:
+
+services:
+  osrm-routed:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    container_name: foodshare-osrm-shortest
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/data
+    command: osrm-routed --algorithm mld /data/maharashtra-latest.osrm
+    restart: unless-stopped

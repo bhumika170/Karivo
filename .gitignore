@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+dist/
+.DS_Store
+
+# C++ Build Artefacts
+backend/server
+backend/*.o
+backend/src/*.o
+backend/build/
+
+# Local Environment Variables
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+*.log
+
